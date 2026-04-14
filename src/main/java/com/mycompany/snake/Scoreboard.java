@@ -30,7 +30,6 @@ public class Scoreboard implements Incrementer {
         jLabel1 = new javax.swing.JLabel();
 
         jLabel1.setText("jLabel1");
-        add(jLabel1);
     }                        
                      
     private javax.swing.JLabel jLabel1;

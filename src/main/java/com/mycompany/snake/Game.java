@@ -8,6 +8,31 @@ package com.mycompany.snake;
  *
  * @author sergarmed3
  */
-public class Game {
-    
+  import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
+public class Game extends JFrame {
+
+    public Game() {
+        setTitle("Snake Game");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        
+        Board tablero = new Board();
+        add(tablero);
+        
+        pack(); 
+        
+        setSize(450, 500); 
+        
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new Game();
+        });
+    }
 }
+
+

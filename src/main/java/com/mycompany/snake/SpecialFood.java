@@ -8,6 +8,8 @@ package com.mycompany.snake;
  *
  * @author sergarmed3
  */
-public class EspecialFood extends Food{
-    
+public class SpecialFood extends Food {
+    public SpecialFood(int row, int col) {
+        super(row, col);
+    }
 }

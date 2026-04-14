@@ -12,6 +12,6 @@ import javax.swing.text.AbstractDocument;
  *
  * @author sergarmed3
  */
-public enum Directions {
+public enum Direction {
     UP, DOWN, LEFT, RIGHT
 }
