@@ -24,6 +24,9 @@ public class Snake {
         direction = Direction.RIGHT;
         nodesToGrow = 0;
     }
+    public boolean canMove(){
+      return true;
+    }
 
     public void move() {
         Node head = nodes.get(0);
@@ -42,6 +45,11 @@ public class Snake {
         } else {
             nodes.remove(nodes.size() - 1); 
         }
+    }
+    
+    @Override
+    public String toString(){
+        return "(" + nodes.getFirst().getRow() + "," + nodes.getFirst().getCol() + ")";
     }
 
     public void addGrowth(int amount) {

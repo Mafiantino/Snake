@@ -6,41 +6,55 @@ package com.mycompany.snake;
 
 /**
  *
- * @author sergarmed3
-import javax.swing.*;
-import java.awt.event.*;
-
-*/
+ * @author sergarmed3 import javax.swing.*; import java.awt.event.*;
+ *
+ */
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Random;
 
 public class Board extends JPanel implements ActionListener {
+
     private Snake snake;
     private Food food;
+    private SpecialFood specialFood;
     private Timer timer;
-    private final int TILE_SIZE = 20; 
+    private final int NUM_ROWS = 20;
+    private final int NUM_COLS = 20;
+    private int cont;
 
     public Board() {
-        snake = new Snake(10, 10);
-        generateFood();
-        timer = new Timer(150, this); 
-        timer.start();
-        
-       
+        timer = new Timer(150, this);
+
         setFocusable(true);
         addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                switch(e.getKeyCode()) {
-                    case KeyEvent.VK_UP -> snake.setDirection(Direction.UP);
-                    case KeyEvent.VK_DOWN -> snake.setDirection(Direction.DOWN);
-                    case KeyEvent.VK_LEFT -> snake.setDirection(Direction.LEFT);
-                    case KeyEvent.VK_RIGHT -> snake.setDirection(Direction.RIGHT);
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_UP:
+                        snake.setDirection(Direction.UP);
+                        break;
+                    case KeyEvent.VK_DOWN:
+                        snake.setDirection(Direction.DOWN);
+                        break;
+                    case KeyEvent.VK_LEFT:
+                        snake.setDirection(Direction.LEFT);
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        snake.setDirection(Direction.RIGHT);
+                        break;
                 }
             }
         });
+    }
+
+    public void initGame() {
+        snake = new Snake(10, 10);
+        generateFood();
+        timer.start();
+        cont = 0;
+        requestFocus();
     }
 
     private void generateFood() {
@@ -48,31 +62,69 @@ public class Board extends JPanel implements ActionListener {
         food = new Food(r.nextInt(20), r.nextInt(20));
     }
 
+    private void generateSpecialFood() {
+        Random r = new Random();
+        specialFood = new SpecialFood(r.nextInt(20), r.nextInt(20));
+    }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         Node head = snake.getNodes().get(0);
-        
-        
-        if (head.getRow() == food.getRow() && head.getCol() == food.getCol()) {
-            snake.addGrowth(1); 
-            generateFood();
-        }
 
+        if (head.getRow() == food.getRow() && head.getCol() == food.getCol()) {
+            snake.addGrowth(1);
+            generateFood();
+            cont++;
+            if (cont == 3) {
+                generateSpecialFood();
+                cont = 0;
+            }
+        }
+        if (specialFood != null) {
+            if (head.getRow() == specialFood.getRow() && head.getCol() == specialFood.getCol()) {
+                snake.addGrowth(3);
+                generateFood();
+                cont = 0;
+            }
+        }
         snake.move();
         repaint();
+    }
+
+    private int squareWidth() {
+        return getWidth() / NUM_COLS;
+    }
+
+    private int squareHeight() {
+        return getHeight() / NUM_ROWS;
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
- 
+
         g.setColor(Color.RED);
-        g.fillOval(food.getCol() * TILE_SIZE, food.getRow() * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-        
-       
+        g.fillOval(food.getCol() * squareWidth(), food.getRow() * squareHeight(), squareWidth(), squareHeight());
+
+        g.setColor(Color.BLACK);
+        if (specialFood != null) {
+            g.fillOval(specialFood.getCol() * squareWidth(), specialFood.getRow() * squareHeight(), squareWidth(), squareHeight());
+        }
+
         g.setColor(Color.GREEN);
         for (Node n : snake.getNodes()) {
-            g.fillRect(n.getCol() * TILE_SIZE, n.getRow() * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+
+            System.out.println(n.getRow() + "," + n.getCol());
+            g.fillRect(n.getCol() * squareWidth(), n.getRow() * squareHeight(), squareWidth(), squareHeight());
         }
     }
+
+    public void setTimerDelay(int ms) {
+        if (timer != null) {
+            timer.setInitialDelay(ms);
+            timer.setDelay(ms);
+            timer.restart();
+        }
+    }
+
 }
