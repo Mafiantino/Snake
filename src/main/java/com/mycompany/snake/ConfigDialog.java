@@ -24,6 +24,7 @@ public class ConfigDialog extends javax.swing.JDialog {
         super(parent, "Configuración de Snake", true);
         setLayout(new GridLayout(4, 2, 10, 10));
         initComponents();
+        setLocationRelativeTo(null);
     }
    
    

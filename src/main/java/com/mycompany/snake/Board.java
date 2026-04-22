@@ -9,6 +9,7 @@ package com.mycompany.snake;
  * @author sergarmed3 import javax.swing.*; import java.awt.event.*;
  *
  */
+import com.sun.source.tree.BreakTree;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -20,9 +21,11 @@ public class Board extends JPanel implements ActionListener {
     private Food food;
     private SpecialFood specialFood;
     private Timer timer;
-    private final int NUM_ROWS = 20;
-    private final int NUM_COLS = 20;
+    public static final int NUM_ROWS = 20;
+    public static final int NUM_COLS = 20;
     private int cont;
+    private GameOverDialog gameOverDialog;
+    
 
     public Board() {
         timer = new Timer(150, this);
@@ -48,7 +51,11 @@ public class Board extends JPanel implements ActionListener {
             }
         });
     }
-
+ 
+    public void setGameOverDialog(GameOverDialog gm) {
+        this.gameOverDialog = gm;        
+    }
+     
     public void initGame() {
         snake = new Snake(10, 10);
         generateFood();
@@ -83,13 +90,20 @@ public class Board extends JPanel implements ActionListener {
         if (specialFood != null) {
             if (head.getRow() == specialFood.getRow() && head.getCol() == specialFood.getCol()) {
                 snake.addGrowth(3);
-                generateFood();
                 cont = 0;
+                generateFood();
+                specialFood = null;
             }
         }
-        snake.move();
+        if(snake.canMove()){
+            snake.move();
+        } else {
+            timer.stop();
+            gameOverDialog.setVisible(true);
+        }
         repaint();
     }
+    
 
     private int squareWidth() {
         return getWidth() / NUM_COLS;
@@ -104,7 +118,9 @@ public class Board extends JPanel implements ActionListener {
         super.paintComponent(g);
 
         g.setColor(Color.RED);
-        g.fillOval(food.getCol() * squareWidth(), food.getRow() * squareHeight(), squareWidth(), squareHeight());
+        if (food != null) {
+            g.fillOval(food.getCol() * squareWidth(), food.getRow() * squareHeight(), squareWidth(), squareHeight());
+        }
 
         g.setColor(Color.BLACK);
         if (specialFood != null) {
@@ -117,6 +133,7 @@ public class Board extends JPanel implements ActionListener {
             System.out.println(n.getRow() + "," + n.getCol());
             g.fillRect(n.getCol() * squareWidth(), n.getRow() * squareHeight(), squareWidth(), squareHeight());
         }
+        Toolkit.getDefaultToolkit().sync();
     }
 
     public void setTimerDelay(int ms) {

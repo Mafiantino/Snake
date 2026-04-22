@@ -24,9 +24,6 @@ public class Snake {
         direction = Direction.RIGHT;
         nodesToGrow = 0;
     }
-    public boolean canMove(){
-      return true;
-    }
 
     public void move() {
         Node head = nodes.get(0);
@@ -45,6 +42,40 @@ public class Snake {
         } else {
             nodes.remove(nodes.size() - 1); 
         }
+    }
+    
+    public boolean canMove() {
+        int row = nodes.getFirst().getRow();
+        int col = nodes.getFirst().getCol();
+        Node node = null;
+        switch (direction) {
+            case UP:
+                node = new Node(row - 1, col);
+                break;
+            case DOWN:
+                node = new Node(row + 1, col);
+                break;
+            case LEFT:
+                node = new Node(row, col - 1);
+                break;
+            case RIGHT:
+                node = new Node(row, col + 1);
+                break;
+        }
+        if (node.getRow() < 0 || node.getRow() >= Board.NUM_ROWS ||node.getCol() < 0 || node.getCol() >= Board.NUM_COLS || colidesWithItself(node)) {
+            return false;
+        }
+                
+        return true;
+    }
+    
+    public boolean colidesWithItself(Node nodeX) {
+        for (Node node: nodes) {
+            if (nodeX.getRow() == node.getRow() && nodeX.getCol() == node.getCol()) {
+                return true;
+            }
+        }
+        return false;
     }
     
     @Override
