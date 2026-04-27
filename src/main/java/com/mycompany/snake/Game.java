@@ -22,10 +22,13 @@ public class Game extends javax.swing.JFrame {
 
         if (config.isConfirmado()) {
             setTitle("Snake - Jugador: " + config.getNombre());
+            
             setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
             board1.setTimerDelay(config.getDelay());
-
+            if (config.multiplayer){
+                board1.setMultiplayer();
+            }
             setLocationRelativeTo(null);
             setVisible(true);
             board1.initGame();
@@ -99,31 +102,13 @@ public class Game extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void NewGameButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NewGameButtonActionPerformed
-        setVisible(false);
+        gameOverDialog1.setVisible(false);
         board1.initGame();    }//GEN-LAST:event_NewGameButtonActionPerformed
 
     private void QuitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_QuitButtonActionPerformed
         System.exit(0);    }//GEN-LAST:event_QuitButtonActionPerformed
 
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
+    public static void main(String args[]) {       
         java.awt.EventQueue.invokeLater(() -> new Game().setVisible(true));
     }
 

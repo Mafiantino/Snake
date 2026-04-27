@@ -17,6 +17,7 @@ public class Snake {
     private List<Node> nodes;
     private Direction direction;
     private int nodesToGrow;
+    private boolean multiplayer;
 
     public Snake(int startRow, int startCol) {
         nodes = new ArrayList<>();
@@ -68,6 +69,17 @@ public class Snake {
                 
         return true;
     }
+    
+    public boolean collidesWith(Snake s2) {
+    Node headS1 = nodes.get(0);
+    
+    for (Node nodeS2 : s2.getNodes()) {
+        if (headS1.equals(nodeS2)) {
+            return true; 
+        }
+    }
+    return false;
+}
     
     public boolean colidesWithItself(Node nodeX) {
         for (Node node: nodes) {
